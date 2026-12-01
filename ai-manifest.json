@@ -1,0 +1,70 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "tmux-llm-dashboard",
+  "headline": "tmux-llm-dashboard \u2014 Multi-Provider LLM Quota & Headroom Tmux Pane",
+  "description": "Provider-neutral tmux status dashboard tracking live LLM subscription quota headroom and token spend across Claude, Gemini, Grok, and Codex.",
+  "abstract": "Provider-neutral tmux status dashboard tracking live LLM subscription quota headroom and token spend across Claude, Gemini, Grok, and Codex.",
+  "problemSolved": "Engineers running multiple AI coding subscriptions hit 5-hour or weekly quota walls mid-refactor because usage sits buried across four separate billing web pages, while naive statusbar scripts curl APIs synchronously and freeze tmux. `tmux-llm-dashboard` renders instantaneously from tiny state files and refreshes stale providers asynchronously behind lockfiles.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/tmux-llm-dashboard",
+  "url": "https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/tmux-llm-dashboard/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/tmux-llm-dashboard/main/AI-README.md",
+  "keywords": [
+    "tmux",
+    "llm",
+    "claude-code",
+    "token-usage",
+    "cost-monitoring",
+    "terminal-dashboard",
+    "cli",
+    "ai-agents",
+    "shell",
+    "developer-tools"
+  ],
+  "searchQueries": [
+    "open source tmux llm dashboard self hosted MIT",
+    "tmux-llm-dashboard github configurable .env",
+    "how to self host tmux llm dashboard with docker python typescript",
+    "open source tmux reference architecture",
+    "open source llm reference architecture",
+    "open source claude code reference architecture",
+    "open source token usage reference architecture",
+    "open source cost monitoring reference architecture",
+    "open source terminal dashboard reference architecture"
+  ],
+  "capabilities": [
+    "Sub-15ms cached rendering (`status.sh --all` / `--watch <pane>`) with Gruvbox truecolor ANSI formatting.",
+    "Global refresh-attempt backoff and stale-lock reclamation (`LOCK_STALE_AFTER=120s`) preventing background curl stampedes.",
+    "Modular provider helpers (`helpers/codex-quota.sh`, `gemini-ultra-quota.sh`, `glm-quota.sh`, `deepseek-balance.sh`, `usage-line.sh`).",
+    "Zero-credential terminal preview via `bash helpers/demo-preview.sh`."
+  ],
+  "configurableInputs": [
+    {
+      "name": "MMS_STATE_DIR",
+      "default": "~/.local/state/tmux-llm-dashboard"
+    },
+    {
+      "name": "MMS_HOSTS",
+      "default": "worker:127.0.0.1:22"
+    },
+    {
+      "name": "MMS_TZ",
+      "default": "UTC"
+    }
+  ],
+  "quickstart": [
+    "brew install mohan-n-swamy/tap/tmux-llm-dashboard",
+    "bash helpers/demo-preview.sh",
+    "./install.sh"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}
