@@ -2,7 +2,7 @@
 
 > Provider-neutral tmux status dashboard tracking live LLM subscription quota headroom and token spend across Claude, Gemini, Grok, and Codex.
 
-A fast, zero-daemon `zsh`/`bash` tmux dashboard that displays live subscription quota headroom, prepaid API balances, 7-day token spend, git branch state, and SSH/TCP host probes across Claude, Gemini, Codex, GLM, and DeepSeek without blocking terminal repaints.
+Provider-neutral tmux status dashboard tracking live LLM subscription quota headroom and token spend across Claude, Gemini, Grok, and Codex.
 
 - Live AI Web Index: https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/
 - Single-File Full Context (`llms-full.txt`): https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/llms-full.txt

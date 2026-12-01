@@ -5,7 +5,7 @@
   "name": "tmux-llm-dashboard",
   "headline": "tmux-llm-dashboard \u2014 Multi-Provider LLM Quota & Headroom Tmux Pane",
   "description": "Provider-neutral tmux status dashboard tracking live LLM subscription quota headroom and token spend across Claude, Gemini, Grok, and Codex.",
-  "abstract": "A fast, zero-daemon `zsh`/`bash` tmux dashboard that displays live subscription quota headroom, prepaid API balances, 7-day token spend, git branch state, and SSH/TCP host probes across Claude, Gemini, Codex, GLM, and DeepSeek without blocking terminal repaints.",
+  "abstract": "Provider-neutral tmux status dashboard tracking live LLM subscription quota headroom and token spend across Claude, Gemini, Grok, and Codex.",
   "problemSolved": "Engineers running multiple AI coding subscriptions hit 5-hour or weekly quota walls mid-refactor because usage sits buried across four separate billing web pages, while naive statusbar scripts curl APIs synchronously and freeze tmux. `tmux-llm-dashboard` renders instantaneously from tiny state files and refreshes stale providers asynchronously behind lockfiles.",
   "license": "https://opensource.org/licenses/MIT",
   "codeRepository": "https://github.com/mohan-n-swamy/tmux-llm-dashboard",
@@ -46,18 +46,15 @@
   "configurableInputs": [
     {
       "name": "MMS_STATE_DIR",
-      "default": "~/.local/state/tmux-llm-dashboard",
-      "description": "Directory storing cached row values and refresh locks"
+      "default": "~/.local/state/tmux-llm-dashboard"
     },
     {
       "name": "MMS_HOSTS",
-      "default": "worker:127.0.0.1:22",
-      "description": "Space-separated `label:host:port` entries for TCP reachability probes"
+      "default": "worker:127.0.0.1:22"
     },
     {
       "name": "MMS_TZ",
-      "default": "UTC",
-      "description": "IANA timezone for the dashboard clock row"
+      "default": "UTC"
     }
   ],
   "quickstart": [
