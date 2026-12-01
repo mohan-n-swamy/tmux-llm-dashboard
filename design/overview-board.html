@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>tmux-llm-dashboard — Live Multi-Provider Quota & Headroom Pane — Architecture & Operations Surface</title>
+<style>
+  :root {
+    --bg: #111110;
+    --panel: #191816;
+    --line: #2E2C28;
+    --ink: #F2EFE9;
+    --muted: #A39E93;
+    --accent: #D97757;
+    --ok: #5CA37C;
+    --warn: #E0A84B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 36px 44px;
+    width: 1440px;
+    min-height: 900px;
+    font-variant-numeric: tabular-nums;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+  .badge {
+    display: inline-block;
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    background: var(--panel);
+    padding: 4px 10px;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
+  .sub { color: var(--muted); font-size: 15px; max-width: 960px; line-height: 1.45; }
+  .meta-right {
+    text-align: right;
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 18px 20px;
+  }
+  .kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; }
+  .kpi-val { font-size: 26px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .kpi-note { font-size: 12px; color: var(--ok); }
+  .flow-bar {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    border: 1px solid var(--line);
+    padding: 7px 12px;
+    background: var(--bg);
+  }
+  .step-idx {
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    color: var(--accent);
+    font-size: 11px;
+  }
+  .arrow { color: var(--muted); font-size: 14px; }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 20px 22px;
+    margin-bottom: 22px;
+  }
+  .panel-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    text-align: left;
+    color: var(--muted);
+    font-weight: 500;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+  }
+  tr:last-child td { border-bottom: none; }
+  .env-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  code {
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--warn);
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <div class="badge">TMUX · TERMINAL OBSERVABILITY · MULTI-PROVIDER QUOTA</div>
+      <h1>tmux-llm-dashboard — Live Multi-Provider Quota & Headroom Pane</h1>
+      <div class="sub">Non-Blocking Cached Tmux Status Rows Across Claude, Gemini Ultra, Codex, GLM, DeepSeek & Host Probes</div>
+    </div>
+    <div class="meta-right">
+      <div>LICENSE · MIT OPEN SOURCE</div>
+      <div>DATA · SYNTHETIC DEMO SEED</div>
+      <div>CONFIG · .env + ADAPTERS</div>
+    </div>
+  </div>
+  <div class="kpis"><div class="kpi"><div class="kpi-label">Repaint Latency</div><div class="kpi-val">< 15 ms</div><div class="kpi-note">Reads local render caches; refreshes asynchronously in background</div></div><div class="kpi"><div class="kpi-label">Stampede Guard</div><div class="kpi-val">Lock + Backoff</div><div class="kpi-note">Global `.refresh-attempt` prevents retry storms across panes</div></div><div class="kpi"><div class="kpi-label">Staleness Signal</div><div class="kpi-val">15m Warning</div><div class="kpi-note">Flags stale provider caches explicitly instead of showing old data silently</div></div><div class="kpi"><div class="kpi-label">Instant Demo</div><div class="kpi-val">demo-preview.sh</div><div class="kpi-note">Preview full 9-row color output in 1 second without keys</div></div></div>
+  <div class="flow-bar"><div class="step"><span class="step-idx">01</span><span>Tmux 30s Tick</span></div><span class="arrow">→</span><div class="step"><span class="step-idx">02</span><span>Read Local State Cache (<15ms)</span></div><span class="arrow">→</span><div class="step"><span class="step-idx">03</span><span>Check 300s TTL & Lock</span></div><span class="arrow">→</span><div class="step"><span class="step-idx">04</span><span>Background Helper Refresh</span></div><span class="arrow">→</span><div class="step"><span class="step-idx">05</span><span>Render ANSI Rows</span></div></div>
+  <div class="panel">
+    <div class="panel-title">Live Synthetic Control Surface · Configurable Invariants</div>
+    <table>
+      <thead><tr><th>Dashboard Row / Helper</th><th>Path</th><th>Signal Displayed</th></tr></thead>
+      <tbody><tr><td>Workspace & Git State</td><td>`status.sh` (rows 1-3)</td><td>Tracked pane `cwd`, active branch, dirty count, and TCP host reachability</td></tr><tr><td>Claude Rate-Limit Headroom</td><td>`anthropic_quota_row()`</td><td>5-hour window % remaining and 7-day rolling weekly % remaining</td></tr><tr><td>Codex / Gemini / GLM / DeepSeek</td><td>`helpers/*.sh`</td><td>Subscription headroom and prepaid API balance with stale-cache badges</td></tr><tr><td>Zero-Setup Preview</td><td>`helpers/demo-preview.sh`</td><td>Seeds temporary cache fixtures and renders all rows in terminal</td></tr></tbody>
+    </table>
+  </div>
+  <div class="env-strip">
+    <span>Configurable Inputs (.env.example):</span>
+    <code>MMS_STATE_DIR</code><code>MMS_HOSTS</code><code>MMS_TZ</code><code>helpers/demo-preview.sh</code>
+  </div>
+</body>
+</html>

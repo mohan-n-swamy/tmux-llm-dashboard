@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "name": "tmux-llm-dashboard",
+  "title": "tmux-llm-dashboard \u2014 Multi-Provider LLM Quota & Headroom Tmux Pane",
+  "description": "Provider-neutral tmux status dashboard tracking live LLM subscription quota headroom and token spend across Claude, Gemini, Grok, and Codex.",
+  "license": "MIT",
+  "url": "https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/",
+  "repository": "https://github.com/mohan-n-swamy/tmux-llm-dashboard",
+  "documentationUrl": "https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/llms-full.txt",
+  "llmsTxtUrl": "https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/llms.txt",
+  "aiManifestUrl": "https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/ai-manifest.json",
+  "capabilities": [
+    "Sub-15ms cached rendering (`status.sh --all` / `--watch <pane>`) with Gruvbox truecolor ANSI formatting.",
+    "Global refresh-attempt backoff and stale-lock reclamation (`LOCK_STALE_AFTER=120s`) preventing background curl stampedes.",
+    "Modular provider helpers (`helpers/codex-quota.sh`, `gemini-ultra-quota.sh`, `glm-quota.sh`, `deepseek-balance.sh`, `usage-line.sh`).",
+    "Zero-credential terminal preview via `bash helpers/demo-preview.sh`."
+  ],
+  "keywords": [
+    "tmux",
+    "llm",
+    "claude-code",
+    "token-usage",
+    "cost-monitoring",
+    "terminal-dashboard",
+    "cli",
+    "ai-agents",
+    "shell",
+    "developer-tools"
+  ]
+}
