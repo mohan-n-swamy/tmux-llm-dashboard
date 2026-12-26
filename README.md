@@ -1,5 +1,7 @@
 # tmux-llm-dashboard
 
+[![Start](https://github.com/mohan-n-swamy/tmux-llm-dashboard/actions/workflows/start.yml/badge.svg)](https://github.com/mohan-n-swamy/tmux-llm-dashboard/actions/workflows/start.yml)
+
 A nine-row, provider-neutral LLM usage dashboard that lives in a small tmux pane. One glance answers: *where am I, what's my git state, are my hosts up, how many tokens have I burned this week, and how close am I to each provider's rate limit?*
 
 ```
@@ -37,6 +39,20 @@ Every row **fails open**: missing key, missing cache, or a provider you don't us
 - The dashboard is a **real tmux pane running its own repaint loop** (30s), not a tmux `status-right` — so it can be multi-line, colored, and independent of your status bar config.
 - Expensive work (API calls, ccusage log parsing) runs in **background helpers cached for 5 minutes**, written atomically (`tmp` + `mv`). The repaint only reads small pre-rendered files, so it's effectively free.
 - Concurrent panes coordinate through lock directories and a global retry backoff — twenty dashboard panes still make one API call per provider per 5 minutes.
+
+## Quickstart
+
+```bash
+git clone https://github.com/mohan-n-swamy/tmux-llm-dashboard.git && cd tmux-llm-dashboard && make start
+```
+
+When it works, you see all 9 seeded dashboard rows from `helpers/demo-preview.sh` followed by `PASS: 3 smoke tests passed`. Nothing is written to your home directory during `make start`.
+
+Prerequisites: `zsh`, `bash`, `tmux`, `python3`, `curl`, `make`. Optional: `nc` (row 3 host probes) and `npx` (row 4 7-day usage).
+
+Next:
+- Run `./install.sh` (or install via Homebrew below) to initialize `~/.local/state/tmux-llm-dashboard`.
+- Configure provider key files (`~/.config/secrets/glm-api-key`, `~/.config/secrets/deepseek-api-key`), optional `MMS_HOSTS`, and the `~/.tmux.conf` keybinding shown under `Run it`.
 
 ## Requirements
 

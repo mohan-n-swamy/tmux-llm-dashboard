@@ -29,7 +29,11 @@ for a in "$@"; do case "$a" in --plain) mode=plain;; --json) mode=json;; --refre
 
 _fresh() {
   [ -f "$CACHE" ] || return 1
-  local m; m=$(stat -f "%m" "$CACHE" 2>/dev/null || stat -c "%Y" "$CACHE" 2>/dev/null || echo 0)
+  local m
+  case "$(uname -s)" in
+    Darwin|*BSD*) m=$(stat -f "%m" "$CACHE" 2>/dev/null || echo 0) ;;
+    *)            m=$(stat -c "%Y" "$CACHE" 2>/dev/null || echo 0) ;;
+  esac
   [ $(( $(date +%s) - m )) -lt "$TTL" ]
 }
 

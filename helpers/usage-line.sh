@@ -108,7 +108,10 @@ PY
 _cache_fresh() {
   [ -f "$CACHE" ] || return 1
   local m age
-  m=$(stat -f "%m" "$CACHE" 2>/dev/null || stat -c "%Y" "$CACHE" 2>/dev/null || echo 0)
+  case "$(uname -s)" in
+    Darwin|*BSD*) m=$(stat -f "%m" "$CACHE" 2>/dev/null || echo 0) ;;
+    *)            m=$(stat -c "%Y" "$CACHE" 2>/dev/null || echo 0) ;;
+  esac
   age=$(( $(date +%s) - m ))
   [ "$age" -lt "$TTL" ]
 }
