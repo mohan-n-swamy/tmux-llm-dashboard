@@ -1,5 +1,7 @@
 # tmux-llm-dashboard
 
+[![Start](https://github.com/mohan-n-swamy/tmux-llm-dashboard/actions/workflows/start.yml/badge.svg)](https://github.com/mohan-n-swamy/tmux-llm-dashboard/actions/workflows/start.yml)
+
 A nine-row, provider-neutral LLM usage dashboard that lives in a small tmux pane. One glance answers: *where am I, what's my git state, are my hosts up, how many tokens have I burned this week, and how close am I to each provider's rate limit?*
 
 ```
