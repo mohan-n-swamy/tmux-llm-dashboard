@@ -42,9 +42,10 @@ readonly RESET=$'\e[0m'
 
 file_mtime() {
   local file="$1"
-  stat -f '%m' "$file" 2>/dev/null \
-    || stat -c '%Y' "$file" 2>/dev/null \
-    || print -r -- 0
+  case "$(uname -s)" in
+    Darwin|*BSD*) stat -f '%m' "$file" 2>/dev/null || print -r -- 0 ;;
+    *)            stat -c '%Y' "$file" 2>/dev/null || print -r -- 0 ;;
+  esac
 }
 
 spawn_refresh_if_stale() {

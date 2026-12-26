@@ -38,6 +38,20 @@ Every row **fails open**: missing key, missing cache, or a provider you don't us
 - Expensive work (API calls, ccusage log parsing) runs in **background helpers cached for 5 minutes**, written atomically (`tmp` + `mv`). The repaint only reads small pre-rendered files, so it's effectively free.
 - Concurrent panes coordinate through lock directories and a global retry backoff — twenty dashboard panes still make one API call per provider per 5 minutes.
 
+## Quickstart
+
+```bash
+git clone https://github.com/mohan-n-swamy/tmux-llm-dashboard.git && cd tmux-llm-dashboard && make start
+```
+
+When it works, you see all 9 seeded dashboard rows from `helpers/demo-preview.sh` followed by `PASS: 3 smoke tests passed`. Nothing is written to your home directory during `make start`.
+
+Prerequisites: `zsh`, `bash`, `tmux`, `python3`, `curl`, `make`. Optional: `nc` (row 3 host probes) and `npx` (row 4 7-day usage).
+
+Next:
+- Run `./install.sh` (or install via Homebrew below) to initialize `~/.local/state/tmux-llm-dashboard`.
+- Configure provider key files (`~/.config/secrets/glm-api-key`, `~/.config/secrets/deepseek-api-key`), optional `MMS_HOSTS`, and the `~/.tmux.conf` keybinding shown under `Run it`.
+
 ## Requirements
 
 - `zsh` (the dashboard), `bash` + `python3` (helpers) — all stock on macOS; standard on Linux

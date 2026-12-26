@@ -12,7 +12,9 @@ need() {
     printf '  ✓ %s\n' "$1"
   else
     printf '  ✗ %s missing%s\n' "$1" "${2:+ — $2}"
-    [ "${3:-required}" = "required" ] && ok=0
+    if [ "${3:-required}" = "required" ]; then
+      ok=0
+    fi
   fi
 }
 
